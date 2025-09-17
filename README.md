@@ -1,77 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Facturación Admin - Order Flow
 
-First, run the development server:
+Portal de administración para la gestión y monitoreo de pedidos, clientes, planes, beneficios y más. Construido con Next.js, Prisma, TailwindCSS y MUI.
 
+## Características principales
+- Autenticación y gestión de usuarios
+- Panel de administración con dashboard y módulos: clientes, planes, beneficios, preguntas frecuentes, links, navegación, configuración, etc.
+- API RESTful con rutas en `app/api/*`
+- Base de datos MySQL gestionada con Prisma ORM
+- Estilos con TailwindCSS y componentes MUI
+- Migraciones y modelos SQL de ejemplo en `data/sql/`
+
+## Estructura del proyecto
+```
+app/
+  dashboard/        # Módulos administrativos
+  api/              # Endpoints REST
+  components/       # Componentes reutilizables
+  login/            # Página de login
+data/sql/           # Scripts SQL de ejemplo
+lib/prisma.ts       # Configuración de Prisma
+prisma/schema.prisma# Modelos de base de datos
+public/             # Archivos estáticos
+types/              # Tipos TypeScript
+```
+
+## Instalación y uso
+1. Instala las dependencias:
+  ```bash
+  npm install
+  ```
+2. Configura la base de datos en `.env` (variable `DATABASE_URL` para MySQL)
+3. Ejecuta migraciones y genera el cliente Prisma:
+  ```bash
+  npx prisma migrate dev
+  npx prisma generate
+  ```
+4. Inicia el servidor de desarrollo:
+  ```bash
+  npm run dev
+  ```
+5. Accede a [http://localhost:3000](http://localhost:3000)
+
+## Scripts útiles
+- `npm run dev` - Inicia el servidor de desarrollo
+- `npm run build` - Genera Prisma Client y build de Next.js
+- `npm run start` - Inicia la app en producción
+- `npm run lint` - Linting
+
+## Principales dependencias
+- next, react, @mui/material, @emotion/react, @prisma/client, tailwindcss, bcryptjs, jsonwebtoken, zod, react-toastify
+
+## Prisma ORM
+Modelos definidos en `prisma/schema.prisma`. Ejemplos de uso:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx prisma studio         # Navegar datos
+npx prisma migrate dev    # Migraciones
+npx prisma db pull        # Sincronizar con BD existente
+npx prisma db push        # Actualizar BD desde schema
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## TailwindCSS
+Configurado en `tailwind.config.ts` y `postcss.config.mjs`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notas adicionales
+- Los scripts SQL en `data/sql/` pueden usarse para poblar la base de datos con datos de ejemplo.
+- El archivo `lib/prisma.ts` gestiona la instancia global de Prisma Client.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
+Proyecto desarrollado por anibal317.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-# Using Prisma
-Install the following libraries
-```
-npm install prisma @prisma/client
-npm install -D typescript ts-node @types/node
-```
-
-##    Examples
-```
-      Set up a new Prisma project
-      $ prisma init
-
-      Generate artifacts (e.g. Prisma Client)
-      $npx prisma generate
-
-      Browse your data
-      $npx  prisma studio
-
-      Create migrations from your Prisma schema, apply them to the database, generate artifacts (e.g. Prisma Client)
-      $npx prisma migrate dev
-
-      Pull the schema from an existing database, updating the Prisma schema
-      $npx prisma db pull
-
-      Push the Prisma schema state to the database
-      $npx prisma db push
-
-      Validate your Prisma schema
-      $npx prisma validate
-
-      Format your Prisma schema
-      $npx prisma format
-
-      Display Prisma version info
-      $npx prisma version
-
-      Display Prisma debug info
-      $npx prisma debug
-    ```
