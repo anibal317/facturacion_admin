@@ -93,3 +93,8 @@ export interface Config {
     active: boolean;
     ordering: number;
 }
+
+export interface ChangePasswordBody {
+  username: string;
+  newPassword: string;
+}
